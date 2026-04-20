@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Analyzer - Upload Your Resume</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .navbar-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+            transform: translateY(-2px);
+        }
+
+        .container-main {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: white;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .card-header h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: white;
+        }
+
+        .card-header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .card-header i {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .card-body {
+            padding: 40px 35px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .job-role-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .job-role-select:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+
+        .job-role-select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            color: #333;
+        }
+
+        .upload-zone {
+            border: 3px dashed #667eea;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .upload-zone:hover {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transform: translateY(-2px);
+        }
+
+        .upload-zone.dragover {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.2);
+        }
+
+        .upload-zone i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .upload-zone h4 {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .upload-zone p {
+            color: #666;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        #resume_file {
+            display: none;
+        }
+
+        .file-selected {
+            color: #28a745;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .file-selected i {
+            margin-right: 5px;
+        }
+
+        .file-info {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%);
+            border-left: 4px solid #28a745;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: none;
+            font-size: 13px;
+            color: #28a745;
+        }
+
+        .btn-analyze {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-analyze:active {
+            transform: translateY(0);
+        }
+
+        .btn-analyze:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-home {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            margin-top: 10px;
+        }
+
+        .btn-home:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #444;
+        }
+
+        .info-box i {
+            color: #667eea;
+            margin-right: 8px;
+        }
+
+        .supported-formats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .format-badge {
+            background: #f5f5f5;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .card-header {
+                padding: 30px 20px;
+            }
+
+            .card-header h1 {
+                font-size: 24px;
+            }
+
+            .card-body {
+                padding: 25px 20px;
+            }
+
+            .upload-zone {
+                padding: 30px 15px;
+            }
+
+            .upload-zone i {
+                font-size: 40px;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 10px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="navbar-brand">
+                    <i class="fas fa-file-upload"></i> Skill Analyzer
+                </div>
+                <div class="nav-links">
+                    <a href="/"><i class="fas fa-home"></i> Manual Entry</a>
+                    <a href="/resume"><i class="fas fa-file-upload"></i> Upload Resume</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-main">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-file-upload"></i>
+                <h1>Upload Your Resume</h1>
+                <p>Let us analyze your skills and find the perfect job role for you</p>
+            </div>
+
+            <div class="card-body">
+                <form id="resumeForm" method="POST" action="/analyze_resume" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label><i class="fas fa-briefcase"></i> Select Target Job Role (Optional)</label>
+                        <select name="job_role" class="job-role-select">
+                            <option value="">Select a job role to compare skills...</option>
+                            {% for role in job_roles %}
+                            <option value="{{ role }}">{{ role }}</option>
+                            {% endfor %}
+                        </select>
+                        <p style="font-size: 12px; color: #999; margin-top: 8px;">
+                            <i class="fas fa-info-circle"></i> Selecting a role lets us show you what skills you need to improve
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-file-pdf"></i> Upload Resume</label>
+                        <div class="upload-zone" id="uploadZone">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Drag and drop your resume here</h4>
+                            <p>or click to browse (PDF, DOCX, TXT)</p>
+                        </div>
+                        <input type="file" id="resume_file" name="resume" accept=".pdf,.docx,.txt" required>
+                        <div class="file-selected" id="fileSelected">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="fileName"></span> ready to analyze
+                        </div>
+                        <div class="file-info" id="fileInfo">
+                            <i class="fas fa-lightbulb"></i> Resume loaded successfully. Click analyze to get started!
+                        </div>
+                        <div class="supported-formats">
+                            <div class="format-badge"><i class="fas fa-file-pdf"></i> PDF</div>
+                            <div class="format-badge"><i class="fas fa-file-word"></i> DOCX</div>
+                            <div class="format-badge"><i class="fas fa-file-alt"></i> TXT</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-analyze" id="analyzeBtn" disabled>
+                        <i class="fas fa-magic"></i> Analyze My Resume
+                    </button>
+                    <button type="button" class="btn-analyze btn-home" onclick="window.location.href='/'">
+                        <i class="fas fa-arrow-left"></i> Back to Manual Entry
+                    </button>
+                </form>
+
+                <div class="info-box">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>Your Privacy Matters:</strong> Your resume is analyzed on-the-fly and never stored on our servers.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const uploadZone = document.getElementById('uploadZone');
+        const resumeFile = document.getElementById('resume_file');
+        const fileSelected = document.getElementById('fileSelected');
+        const fileName = document.getElementById('fileName');
+        const fileInfo = document.getElementById('fileInfo');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+
+        // Click to upload
+        uploadZone.addEventListener('click', () => resumeFile.click());
+
+        // Drag and drop
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                resumeFile.files = files;
+                handleFileSelect();
+            }
+        });
+
+        // File selection
+        resumeFile.addEventListener('change', handleFileSelect);
+
+        function handleFileSelect() {
+            const file = resumeFile.files[0];
+            if (file) {
+                const validTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+                const validExtensions = ['pdf', 'docx', 'txt'];
+                const fileExt = file.name.split('.').pop().toLowerCase();
+
+                if (validExtensions.includes(fileExt)) {
+                    fileName.textContent = file.name;
+                    fileSelected.style.display = 'block';
+                    fileInfo.style.display = 'block';
+                    analyzeBtn.disabled = false;
+                    uploadZone.style.borderColor = '#28a745';
+                } else {
+                    alert('Please upload a valid file (PDF, DOCX, or TXT)');
+                    resumeFile.value = '';
+                    fileSelected.style.display = 'none';
+                    fileInfo.style.display = 'none';
+                    analyzeBtn.disabled = true;
+                }
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

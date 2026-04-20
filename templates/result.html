@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Analyzer - Your Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container-main {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header-section h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-section p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .job-role-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            /* backdrop-filter: blur(10px); /* Removed for compatibility */
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+        }
+
+        .skill-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .skill-card-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .your-skills .skill-card-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .matched-skills .skill-card-icon {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .skills-needed .skill-card-icon {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .required-skills .skill-card-icon {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .missing-skills .skill-card-icon {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .skill-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .skill-card-subtitle {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .skill-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            flex: 1 1 calc(50% - 10px);
+            min-width: 150px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .skill-item:hover {
+            background: #f0f1f5;
+            transform: translateY(-2px);
+        }
+
+        .skill-item i {
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        .your-skills .skill-item {
+            border-left: 4px solid #667eea;
+        }
+
+        .your-skills .skill-item i {
+            color: #667eea;
+        }
+
+        .matched-skills .skill-item {
+            border-left: 4px solid #28a745;
+            background: #f8fff8;
+        }
+
+        .matched-skills .skill-item i {
+            color: #28a745;
+        }
+
+        .skills-needed .skill-item {
+            border-left: 4px solid #fa709a;
+            background: #fff8f8;
+        }
+
+        .skills-needed .skill-item i {
+            color: #fa709a;
+        }
+
+        .required-skills .skill-item {
+            border-left: 4px solid #f5576c;
+        }
+
+        .required-skills .skill-item i {
+            color: #f5576c;
+        }
+
+        .missing-skills .skill-item {
+            border-left: 4px solid #fee140;
+            background: #fffbea;
+        }
+
+        .missing-skills .skill-item i {
+            color: #fa709a;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .empty-message i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+            color: #ddd;
+        }
+
+        .progress-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .progress-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar-container {
+            margin-bottom: 15px;
+        }
+
+        .progress-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .progress {
+            height: 25px;
+            border-radius: 50px;
+            background: #e9ecef;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn-back, .btn-download {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-download {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-download:hover {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .header-section h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-main">
+        <div class="header-section">
+            <h1><i class="fas fa-chart-line"></i> Your Analysis Results</h1>
+            <p>Here's your personalized skill gap analysis</p>
+            <div class="job-role-badge">
+                <i class="fas fa-briefcase"></i> {{ job_role }}
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ user_skills|length }}</div>
+                <div class="stat-label">Your Skills</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ matched_skills|length if matched_skills else 0 }}</div>
+                <div class="stat-label">Matched Skills</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ missing_skills|length }}</div>
+                <div class="stat-label">Skills Needed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ match_percentage }}%</div>
+                <div class="stat-label">Match Score</div>
+            </div>
+        </div>
+
+        <!-- Skills Cards -->
+        <div class="skills-container">
+            <!-- Your Skills Card -->
+            <div class="skill-card your-skills">
+                <div class="skill-card-header">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">Your Skills</div>
+                        <div class="skill-card-subtitle">{{ user_skills|length }} skills</div>
+                    </div>
+                </div>
+                {% if user_skills %}
+                    <div class="skill-columns">
+                        {% for skill in user_skills %}
+                            {% if skill.strip() %}
+                                <div class="skill-item">
+                                    <i class="fas fa-star"></i>
+                                    <span>{{ skill.strip() }}</span>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-message">
+                        <i class="fas fa-inbox"></i>
+                        No skills added yet
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Matched Skills Card -->
+            <div class="skill-card matched-skills">
+                <div class="skill-card-header">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">Matched Skills</div>
+                        <div class="skill-card-subtitle">{{ matched_skills|length if matched_skills else 0 }} skills</div>
+                    </div>
+                </div>
+                {% if matched_skills %}
+                    <div class="skill-columns">
+                        {% for skill in matched_skills %}
+                            <div class="skill-item">
+                                <i class="fas fa-check"></i>
+                                <span>{{ skill }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-message">
+                        <i class="fas fa-search"></i>
+                        No matching skills found
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Skills Needed Card -->
+            <div class="skill-card skills-needed">
+                <div class="skill-card-header">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div>
+                        <div class="skill-card-title">Skills Needed</div>
+                        <div class="skill-card-subtitle">{{ missing_skills|length }} skills</div>
+                    </div>
+                </div>
+                {% if missing_skills %}
+                    <div class="skill-columns">
+                        {% for skill in missing_skills %}
+                            <div class="skill-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>{{ skill }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-message">
+                        <i class="fas fa-trophy"></i>
+                        Congratulations! You have all required skills! 🎉
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        {% if required_skills|length > 0 %}
+        <div class="progress-section">
+            <div class="progress-title">
+                <i class="fas fa-tasks"></i> Your Progress
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-label">Skill Readiness: {{ match_percentage }}%</div>
+                <div class="progress">
+                    <div class="progress-bar" role="progressbar" style="width: {{ match_percentage }}%" 
+                         aria-valuenow="{{ match_percentage }}" aria-valuemin="0" aria-valuemax="100">
+                        {{ match_percentage }}%
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <a href="/" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Analyze Again
+            </a>
+            <button class="btn-download" onclick="window.print()">
+                <i class="fas fa-download"></i> Print Results
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

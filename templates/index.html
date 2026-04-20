@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Analyzer - Analyze Your Career</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px 20px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-section h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-section p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .header-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .option-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .option-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .option-card h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .option-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .option-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .option-features li {
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .option-features li:before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #28a745;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .option-btn i {
+            margin-right: 8px;
+        }
+
+        .option-btn.manual {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .option-btn.manual:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            color: white;
+        }
+
+        .option-btn.resume {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .option-btn.resume:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+            color: white;
+        }
+
+        .badge-new {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .features-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .features-section h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-item i {
+            font-size: 28px;
+            color: #ffc107;
+            flex-shrink: 0;
+        }
+
+        .feature-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 2rem;
+            }
+
+            .header-section p {
+                font-size: 1rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .option-card {
+                padding: 30px 20px;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header-section">
+            <h1><i class="fas fa-chart-bar"></i> Skill Analyzer</h1>
+            <p>Discover Your Career Potential</p>
+            <p class="header-subtitle">Analyze your skills and get personalized recommendations</p>
+        </div>
+
+        <!-- Main Options -->
+        <div class="options-grid">
+            <!-- Manual Entry Card -->
+            <div class="option-card">
+                <div class="option-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h2>Manual Entry</h2>
+                <p class="option-description">
+                    Quickly enter your skills and job role to get instant analysis of what you need to improve.
+                </p>
+                <ul class="option-features">
+                    <li>Quick setup (1 minute)</li>
+                    <li>Perfect for quick analysis</li>
+                    <li>No file upload needed</li>
+                    <li>Instant results</li>
+                </ul>
+                <button class="option-btn manual" onclick="scrollToForm()">
+                    <i class="fas fa-play-circle"></i> Get Started
+                </button>
+            </div>
+
+            <!-- Resume Upload Card -->
+            <div class="option-card">
+                <div class="badge-new">
+                    <i class="fas fa-star"></i> NEW
+                </div>
+                <div class="option-icon">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <h2>Upload Resume</h2>
+                <p class="option-description">
+                    Upload your resume to automatically extract skills and get detailed career analysis for your target role.
+                </p>
+                <ul class="option-features">
+                    <li>Auto skill extraction</li>
+                    <li>Supports PDF, DOCX, TXT</li>
+                    <li>Detailed skill matching</li>
+                    <li>Career recommendations</li>
+                </ul>
+                <a href="/resume" class="option-btn resume">
+                    <i class="fas fa-upload"></i> Upload Resume
+                </a>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h3><i class="fas fa-sparkles"></i> Why Choose Skill Gap Analyzer?</h3>
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-lightning-bolt"></i>
+                    <div>
+                        <h4>Instant Analysis</h4>
+                        <p>Get immediate insights into your skill gaps with smart algorithm</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-target"></i>
+                    <div>
+                        <h4>Personalized Path</h4>
+                        <p>Receive customized recommendations based on your target role</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-lock"></i>
+                    <div>
+                        <h4>100% Private</h4>
+                        <p>Your data is never stored. Analysis happens instantly on your device</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-download"></i>
+                    <div>
+                        <h4>Download Reports</h4>
+                        <p>Export your analysis as PDF for future reference and sharing</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <h4>Track Progress</h4>
+                        <p>Monitor your skill improvement journey over time</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-briefcase"></i>
+                    <div>
+                        <h4>8+ Job Roles</h4>
+                        <p>Choose from multiple in-demand career paths</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Entry Form -->
+        <div id="manualForm" style="margin-top: 60px;">
+            <div class="option-card" style="max-width: 600px; margin: 0 auto;">
+                <h2 style="text-align: center; margin-bottom: 30px;">
+                    <i class="fas fa-edit"></i> Manual Skill Analysis
+                </h2>
+
+                <form action="/analyze" method="post">
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; font-weight: 600; color: #333; margin-bottom: 10px; font-size: 14px;">
+                            <i class="fas fa-briefcase"></i> Select Your Target Job Role
+                        </label>
+                        <div style="position: relative;">
+                            <select name="job_role" required style="width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 14px; background-color: white; color: #333; cursor: pointer; transition: all 0.3s; appearance: none;">
+                                <option value="">-- Choose a Job Role --</option>
+                                {% for role in job_roles %}
+                                <option value="{{ role }}">{{ role }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; font-weight: 600; color: #333; margin-bottom: 10px; font-size: 14px;">
+                            <i class="fas fa-star"></i> Enter Your Current Skills
+                        </label>
+                        <input 
+                            type="text" 
+                            name="skills" 
+                            placeholder="e.g., Python, Linux, Networking, SQL, Docker"
+                            required
+                            style="width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 14px; transition: all 0.3s;"
+                        >
+                        <p style="font-size: 12px; color: #999; margin-top: 8px;">
+                            <i class="fas fa-info-circle"></i> Separate skills with commas
+                        </p>
+                    </div>
+
+                    <button type="submit" style="width: 100%; padding: 14px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <i class="fas fa-play-circle"></i> Analyze My Skills
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToForm() {
+            document.getElementById('manualForm').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
